@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #ffffff;
+            --accent: #38bdf8;
+        }
+
+        body.light {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --accent: #0284c7;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: var(--card);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        button, .btn {
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .btn:hover {
+            opacity: 0.8;
+        }
+
+        section {
+            padding: 70px 8%;
+            scroll-margin-top: 75px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--accent);
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        /* Home */
+        #home {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero h3 {
+            font-size: 27px;
+            min-height: 40px;
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 20px 0;
+        }
+
+        /* About */
+        .about {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 15px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        /* Skills */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill {
+            background: var(--card);
+            padding: 18px 30px;
+            border-radius: 10px;
+            border: 1px solid var(--accent);
+            font-weight: bold;
+        }
+
+        .skill:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+
+        /* Projects */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-card h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            line-height: 2;
+        }
+
+        .contact a {
+            color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--card);
+        }
+
+        /* Mobile menu */
+        #menuBtn {
+            display: none;
+        }
+
+        /* Media queries */
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+            }
+
+            #menuBtn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero h3 {
+                font-size: 21px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">MyPortfolio</div>
+
+        <button id="menuBtn">Menu</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button id="themeBtn">Light Mode</button></li>
+        </ul>
+    </nav>
+
+    <!-- Home -->
+    <section id="home">
+        <div class="hero">
+            <h3>Hello, I am</h3>
+            <h1><span>Your Name</span></h1>
+
+            <h3 id="typing"></h3>
+
+            <p>
+                B.Tech Computer Science Student <br>
+                Passionate about Java, DSA and Web Development.
+            </p>
+
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About Me</h2>
+
+        <div class="about">
+            <p>
+                I am a B.Tech Computer Science student
+                at G. Pulla Reddy Engineering College.
+            </p>
+
+            <p>
+                I am passionate about software development,
+                Data Structures and Algorithms, Java,
+                and Artificial Intelligence.
+            </p>
+
+            <p>
+                My goal is to become a skilled software developer
+                and build real-world applications.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
+
+        <div class="skills">
+            <div class="skill">Core Java</div>
+            <div class="skill">DSA</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Git</div>
+            <div class="skill">GitHub</div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2>My Projects</h2>
+
+        <div class="projects">
+
+            <div class="project-card">
+                <h3>Portfolio Website</h3>
+                <p>
+                    A responsive personal portfolio using
+                    HTML, CSS and JavaScript.
+                </p>
+                <a href="https://github.com/YOUR_USERNAME"
+                   target="_blank" class="btn">
+                    GitHub
+                </a>
+            </div>
+
+            <div class="project-card">
+                <h3>Java DSA Programs</h3>
+                <p>
+                    Java programs covering arrays, strings,
+                    recursion and other DSA topics.
+                </p>
+                <a href="https://github.com/YOUR_USERNAME"
+                   target="_blank" class="btn">
+                    GitHub
+                </a>
+            </div>
+
+            <div class="project-card">
+                <h3>Calculator</h3>
+                <p>
+                    An interactive calculator using
+                    HTML, CSS and JavaScript.
+                </p>
+                <a href="https://github.com/YOUR_USERNAME"
+                   target="_blank" class="btn">
+                    GitHub
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+
+        <div class="contact">
+            <p>Email: your@email.com</p>
+
+            <p>
+                GitHub:
+                <a href="https://github.com/YOUR_USERNAME"
+                   target="_blank">My GitHub</a>
+            </p>
+
+            <p>
+                LinkedIn:
+                <a href="https://www.linkedin.com/in/YOUR_USERNAME"
+                   target="_blank">My LinkedIn</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Typing animation
+        const words = [
+            "Java Developer",
+            "DSA Learner",
+            "Web Developer",
+            "CSE Student"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        const typing = document.getElementById("typing");
+
+        function typeEffect() {
+            let word = words[wordIndex];
+
+            if (!deleting) {
+                charIndex++;
+                typing.textContent = word.substring(0, charIndex);
+
+                if (charIndex === word.length) {
+                    deleting = true;
+                    setTimeout(typeEffect, 1500);
+                    return;
+                }
+            } else {
+                charIndex--;
+                typing.textContent = word.substring(0, charIndex);
+
+                if (charIndex === 0) {
+                    deleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                }
+            }
+
+            setTimeout(typeEffect, deleting ? 50 : 100);
+        }
+
+        typeEffect();
+
+        // Dark and light mode
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", function() {
+            document.body.classList.toggle("light");
+
+            if (document.body.classList.contains("light")) {
+                themeBtn.textContent = "Dark Mode";
+            } else {
+                themeBtn.textContent = "Light Mode";
+            }
+        });
+
+        // Mobile navigation menu
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function() {
+            navLinks.classList.toggle("active");
+        });
+
+        // Close mobile menu after clicking a link
+        document.querySelectorAll(".nav-links a")
+            .forEach(function(link) {
+                link.addEventListener("click", function() {
+                    navLinks.classList.remove("active");
+                });
+            });
+    </script>
+
+</body>
+</html>
